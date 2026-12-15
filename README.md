@@ -1,34 +1,27 @@
 # Adam Coggins
 
-I build developer tooling and self-hosted software, mostly TypeScript, and run it all on my own
-hardware rather than someone else's. Everything pinned below is deployed and in daily use, not a
-demo.
-
-### [forge-lab](https://github.com/cogghaus/forge-lab)
-
-Open-core multi-agent orchestration for AI-assisted development. A hub server owns task state,
-local daemons claim work and drive agents, and a dashboard follows it across devices.
-
-The interesting problems were the distributed-systems ones rather than the LLM ones: task leases
-with heartbeats so a daemon that dies mid-task self-heals at lease expiry, an append-only migration
-chain, and a policy engine that gates what agents are allowed to do. **915 tests.** Fastify, Drizzle,
-SQLite, Next.js, pnpm monorepo.
+I build developer tools and applications with C#, .NET, React, TypeScript, SQL Server, Azure, and
+more. The public projects here are TypeScript, and I use all of them myself.
 
 ### [notez](https://github.com/cogghaus/notez)
 
-Self-hosted note-taking with real-time collaborative editing, built on Yjs CRDTs with live cursors,
-plus a Kanban task board, full-text search, and granular sharing. Ships an MCP server so Claude Code
-can read and manage notes directly. Fastify, React 19, TipTap, Prisma, PostgreSQL.
+A note-taking app where people can edit the same note at once and see each other's cursors. That
+part is built on Yjs. There's also a Kanban task board, full-text search, and view or edit sharing
+on each note. It ships an MCP server too, so Claude Code can read and manage notes directly.
 
-### Also here
+Fastify, React 19, TipTap, Prisma, PostgreSQL.
 
-[proton-mcp-server](https://github.com/cogghaus/proton-mcp-server) puts Proton Mail behind the Model
-Context Protocol: browse, search, read, send, reply, move, delete.
+### [switchboard](https://github.com/cogghaus/switchboard)
 
-### The homelab it all runs on
+A Claude Code plugin that turns one session into an orchestrator. It comes with 14 specialist
+agents, each with its own tools and model, and the main session reviews whatever they send back.
+Big features start with a spec. Nothing gets built until it's approved.
 
-Six machines, around 190 containers. Traefik in front, GitHub Actions self-hosted runners on the
-target boxes, images to GHCR, deploys by digest so a stale container cannot pass for a fresh one.
-Pocket ID for SSO, Infisical for secrets, OpenObserve for logs, metrics and traces, restic to
-off-site. Secret scanning is a hard block on every push, enforced by a hook rather than by
-remembering to.
+### [briefing](https://github.com/cogghaus/briefing)
+
+Long AI replies bury the one thing you need to act on. This Claude Code mod puts that at the top of
+every reply and folds the rest away.
+
+### [proton-mcp-server](https://github.com/cogghaus/proton-mcp-server)
+
+Proton Mail for any MCP client: browse, search, read, send, reply, move, delete.
